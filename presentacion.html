@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CV Wilexis Mejia Martinez - Sintaxis Neón</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d1117;
+            --bg-card: rgba(22, 27, 34, 0.85);
+            --text-main: #c9d1d9;
+            --text-dim: #8b949e;
+            --neon-cyan: #58a6ff;   
+            --neon-magenta: #d2a8ff;
+            --neon-green: #7ee787;  
+            --neon-yellow: #f1e05a; 
+            --neon-orange: #ffa657; 
+            --glass-border: rgba(240, 246, 252, 0.1);
+            --font-tech: 'Fira Code', monospace;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            -webkit-print-color-adjust: exact !important; 
+            print-color-adjust: exact !important; 
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Partículas de Fondo */
+        .particles-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0.15;
+            filter: blur(2px);
+            animation: float 20s infinite linear;
+        }
+
+        .particle:nth-child(1)  { width: 5px; height: 5px; background-color: var(--neon-cyan); top: 10%; left: 10%; animation-duration: 25s; }
+        .particle:nth-child(2)  { width: 8px; height: 8px; background-color: var(--neon-magenta); top: 30%; left: 80%; animation-duration: 18s; }
+        .particle:nth-child(3)  { width: 6px; height: 6px; background-color: var(--neon-green); top: 50%; left: 20%; animation-duration: 22s; }
+        .particle:nth-child(4)  { width: 10px; height: 10px; background-color: var(--neon-yellow); top: 70%; left: 60%; animation-duration: 20s; }
+        .particle:nth-child(5)  { width: 4px; height: 4px; background-color: var(--neon-orange); top: 90%; left: 40%; animation-duration: 28s; }
+        .particle:nth-child(n+6) { width: 5px; height: 5px; background-color: white; top: 40%; left: 40%; animation-duration: 25s; }
+
+        @keyframes float {
+            0%   { transform: translate(0, 0); opacity: 0.2; }
+            50%  { transform: translate(-20px, 20px); opacity: 0.4; }
+            100% { transform: translate(0, 0); opacity: 0.2; }
+        }
+
+        .page {
+            width: 210mm;
+            /* SE ELIMINA LA ALTURA FIJA PARA EVITAR EL ESPACIO EN BLANCO */
+            height: auto;
+            min-height: auto; 
+            margin: 15mm auto;
+            background-color: var(--bg-card);
+            display: grid;
+            grid-template-columns: 32% 68%;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(8px);
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, rgba(22,27,34,1) 0%, rgba(13,17,23,0.95) 100%);
+            padding: 50px 25px;
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-container { position: relative; margin-bottom: 30px; }
+        .photo-halo {
+            position: absolute; top: -8px; left: -8px; right: -8px; bottom: -8px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+            opacity: 0.2; filter: blur(8px);
+        }
+
+        .photo {
+            width: 160px; height: 160px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 2px solid var(--neon-cyan);
+            position: relative; z-index: 2;
+        }
+
+        .name {
+            font-size: 22px; font-weight: 700;
+            color: var(--neon-cyan); text-align: center;
+            margin-top: 15px; line-height: 1.2;
+        }
+
+        .title {
+            font-family: var(--font-tech);
+            font-size: 11px; color: var(--neon-magenta);
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 40px; text-align: center;
+        }
+
+        .contact-box {
+            width: 100%; font-family: var(--font-tech); font-size: 11.5px;
+            color: var(--text-dim); line-height: 2.2;
+            background: rgba(0,0,0,0.25);
+            padding: 20px; border-radius: 12px;
+            margin-bottom: 40px;
+        }
+        .contact-icon { color: var(--neon-cyan); margin-right: 8px; }
+
+        .main-content { padding: 60px 50px; }
+        
+        .section { margin-bottom: 55px; }
+
+        .section-header {
+            font-family: var(--font-tech); font-size: 18px;
+            color: var(--text-main); margin-bottom: 30px;
+            display: flex; align-items: center;
+        }
+        .section-header::before {
+            content: ''; width: 8px; height: 8px; border-radius: 50%;
+            background: var(--neon-cyan); margin-right: 15px;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .summary-text { font-size: 15px; line-height: 1.8; color: var(--text-main); }
+
+        .item { position: relative; padding-left: 25px; margin-bottom: 35px; }
+        .item-line {
+            position: absolute; left: 0; top: 10px;
+            width: 1px; height: calc(100% + 20px);
+            background: linear-gradient(180deg, var(--neon-magenta) 0%, transparent 100%);
+        }
+        .item-dot {
+            position: absolute; left: -4px; top: 8px;
+            width: 9px; height: 9px; background: var(--bg-dark);
+            border: 2px solid var(--neon-magenta); border-radius: 50%;
+        }
+
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; }
+        .item-title { font-size: 16px; font-weight: 700; color: var(--neon-cyan); }
+        .item-date { font-family: var(--font-tech); font-size: 12px; color: var(--neon-orange); }
+        .item-sub { font-size: 14px; color: var(--neon-magenta); margin: 5px 0; }
+        .item-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.6; margin-top: 8px; }
+
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .skill-tag {
+            background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between; font-size: 13px;
+        }
+        .level {
+            font-family: var(--font-tech); font-size: 11px;
+            color: var(--neon-green); background: rgba(126, 231, 135, 0.1);
+            padding: 2px 6px; border-radius: 4px;
+        }
+
+        /* REGLAS CRÍTICAS PARA LA IMPRESIÓN */
+        @media print {
+            @page { margin: 0; size: auto; }
+            body { 
+                background: var(--bg-dark) !important; 
+                height: auto !important;
+            }
+            .particles-container { display: none; }
+            .page { 
+                margin: 0 !important; 
+                box-shadow: none !important; 
+                border: none !important; 
+                width: 100% !important;
+                height: auto !important;
+                min-height: 100vh !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="particles-container">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+</div>
+
+<div class="page">
+    <div class="sidebar">
+        <div class="photo-container">
+            <div class="photo-halo"></div>
+            <img src="1.png" class="photo" alt="Wilexis Mejia">
+        </div>
+
+        <div class="name">Wilexis Gogeyry<br>Mejia Martinez</div>
+        <div class="title">Ingeniero en Infotecnología</div>
+
+        <div class="contact-box">
+            <div><span class="contact-icon">📍</span> Comayagua, Honduras</div>
+            <div><span class="contact-icon">📞</span> +504 9886-0292</div>
+            <div><span class="contact-icon">📧</span> k.wm3777@gmail.com</div>
+        </div>
+
+        <div class="section-header" style="font-size: 16px; margin-bottom: 20px;">Idiomas</div>
+        <div class="skill-tag" style="width: 100%; margin-bottom: 10px;">Español <span class="level">Nativo</span></div>
+        <div class="skill-tag" style="width: 100%; margin-bottom: 10px;">Inglés <span class="level">Fluido</span></div>
+        <div class="skill-tag" style="width: 100%; margin-bottom: 40px;">Portugués <span class="level">Fluido</span></div>
+
+        <div class="section-header" style="font-size: 16px; margin-bottom: 20px;">Soft Skills</div>
+        <div class="item-desc" style="color: var(--text-main); font-size: 12.5px; line-height: 2.2; width: 100%; padding-left: 10px;">
+            • Trabajo en Equipo<br>
+            • Comunicación Efectiva<br>
+            • Adaptabilidad Técnica<br>
+            • Enfoque Metódico
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="section">
+            <div class="section-header">Resumen Profesional</div>
+            <p class="summary-text">Ingeniero en Infotecnología con perfil integral que combina el desarrollo técnico, la gestión administrativa y la experiencia docente. Especializado en la optimización de procesos mediante herramientas digitales y la resolución creativa de problemas en entornos dinámicos.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">Experiencia Laboral</div>
+            
+            <div class="item">
+                <div class="item-line"></div><div class="item-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">Maestro de Informática y Robótica</div>
+                    <div class="item-date">Abr 2024 - Oct 2024</div>
+                </div>
+                <div class="item-sub">Liceo Cardenal Oscar Andrés Rodríguez</div>
+                <p class="item-desc">Mantenimiento, Diseño Web, Robótica. Planificación y ejecución de proyectos de innovación, implementación de gadgets de desarrollo y diseño de entornos web.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-line"></div><div class="item-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">Gerente General</div>
+                    <div class="item-date">Feb 2023 - Ago 2023</div>
+                </div>
+                <div class="item-sub">Misi y Mas</div>
+                <p class="item-desc">Toma de decisiones, control de inversiones, contabilidad, gestión social y creación de sistemas operativos para digitalización.</p>
+            </div>
+
+            <div class="item">
+                <div class="item-line"></div><div class="item-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">Auxiliar Administrativo</div>
+                    <div class="item-date">Jun 2022 - Jul 2022</div>
+                </div>
+                <div class="item-sub">PIA Servicios Aeroportuarios</div>
+                <p class="item-desc">Control de documentación, gestión de entradas/salidas y administración de envíos aduaneros.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">Formación Académica</div>
+            
+            <div class="item">
+                <div class="item-line"></div><div class="item-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">Ingeniero en Infotecnología</div>
+                    <div class="item-date">2017 - 2021</div>
+                </div>
+                <div class="item-sub">Universidad José Cecilio del Valle</div>
+            </div>
+
+            <div class="item">
+                <div class="item-line"></div><div class="item-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">Python Essentials</div>
+                    <div class="item-date">2024 - 2024</div>
+                </div>
+                <div class="item-sub">Cisco Networking Academy</div>
+            </div>
+
+            <div class="item">
+                <div class="item-line" style="height:0;"></div><div class="item-dot"></div>
+                <div class="item-header">
+                    <div class="item-title">Bachillerato Técnico en Informática</div>
+                    <div class="item-date">2013 - 2015</div>
+                </div>
+                <div class="item-sub">Instituto Eben-Ezer</div>
+            </div>
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+            <div class="section-header">Stack Tecnológico</div>
+            <div class="skills-grid">
+                <div class="skill-tag">Python / Java <span class="level">Expert</span></div>
+                <div class="skill-tag">Excel / Office <span class="level">Expert</span></div>
+                <div class="skill-tag">SQL / Php <span class="level">Expert</span></div>
+                <div class="skill-tag">Visual Basic <span class="level">Expert</span></div>
+                <div class="skill-tag">Photoshop <span class="level">Advanced</span></div>
+                <div class="skill-tag">Arduino <span class="level">Advanced</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
