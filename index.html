@@ -66,6 +66,46 @@
             100% { transform: translate(0, 0); opacity: 0.2; }
         }
 
+        /* Selector de Idioma Flotante */
+        .lang-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: rgba(22, 27, 34, 0.9);
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            font-family: var(--font-tech);
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+        }
+
+        .lang-btn.active {
+            background: rgba(88, 166, 255, 0.15);
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
+        }
+
         .page {
             width: 210mm;
             /* SE ELIMINA LA ALTURA FIJA PARA EVITAR EL ESPACIO EN BLANCO */
@@ -186,6 +226,7 @@
                 height: auto !important;
             }
             .particles-container { display: none; }
+            .lang-selector { display: none !important; }
             .page { 
                 margin: 0 !important; 
                 box-shadow: none !important; 
@@ -205,6 +246,13 @@
     <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
 </div>
 
+<!-- Botón de Cambio de Idioma -->
+<div class="lang-selector">
+    <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+    <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+    <button class="lang-btn" onclick="setLanguage('pt')">PT</button>
+</div>
+
 <div class="page">
     <div class="sidebar">
         <div class="photo-container">
@@ -213,7 +261,7 @@
         </div>
 
         <div class="name">Wilexis Gogeyry<br>Mejia Martinez</div>
-        <div class="title">Ingeniero en Infotecnología</div>
+        <div class="title" data-translate="title">Ingeniero en Infotecnología</div>
 
         <div class="contact-box">
             <div><span class="contact-icon">📍</span> Comayagua, Honduras</div>
@@ -221,67 +269,67 @@
             <div><span class="contact-icon">📧</span> k.wm3777@gmail.com</div>
         </div>
 
-        <div class="section-header" style="font-size: 16px; margin-bottom: 20px;">Idiomas</div>
-        <div class="skill-tag" style="width: 100%; margin-bottom: 10px;">Español <span class="level">Nativo</span></div>
-        <div class="skill-tag" style="width: 100%; margin-bottom: 10px;">Inglés <span class="level">Fluido</span></div>
-        <div class="skill-tag" style="width: 100%; margin-bottom: 40px;">Portugués <span class="level">Fluido</span></div>
+        <div class="section-header" style="font-size: 16px; margin-bottom: 20px;" data-translate="languages">Idiomas</div>
+        <div class="skill-tag" style="width: 100%; margin-bottom: 10px;"><span data-translate="lang_es">Español</span> <span class="level" data-translate="native">Nativo</span></div>
+        <div class="skill-tag" style="width: 100%; margin-bottom: 10px;"><span data-translate="lang_en">Inglés</span> <span class="level" data-translate="fluent">Fluido</span></div>
+        <div class="skill-tag" style="width: 100%; margin-bottom: 40px;"><span data-translate="lang_pt">Portugués</span> <span class="level" data-translate="fluent">Fluido</span></div>
 
-        <div class="section-header" style="font-size: 16px; margin-bottom: 20px;">Soft Skills</div>
+        <div class="section-header" style="font-size: 16px; margin-bottom: 20px;" data-translate="soft_skills">Soft Skills</div>
         <div class="item-desc" style="color: var(--text-main); font-size: 12.5px; line-height: 2.2; width: 100%; padding-left: 10px;">
-            • Trabajo en Equipo<br>
-            • Comunicación Efectiva<br>
-            • Adaptabilidad Técnica<br>
-            • Enfoque Metódico
+            • <span data-translate="ss_team">Trabajo en Equipo</span><br>
+            • <span data-translate="ss_comm">Comunicación Efectiva</span><br>
+            • <span data-translate="ss_adapt">Adaptabilidad Técnica</span><br>
+            • <span data-translate="ss_method">Enfoque Metódico</span>
         </div>
     </div>
 
     <div class="main-content">
         <div class="section">
-            <div class="section-header">Resumen Profesional</div>
-            <p class="summary-text">Ingeniero en Infotecnología con perfil integral que combina el desarrollo técnico, la gestión administrativa y la experiencia docente. Especializado en la optimización de procesos mediante herramientas digitales y la resolución creativa de problemas en entornos dinámicos.</p>
+            <div class="section-header" data-translate="summary_header">Resumen Profesional</div>
+            <p class="summary-text" data-translate="summary_text">Ingeniero en Infotecnología con perfil integral que combina el desarrollo técnico, la gestión administrativa y la experiencia docente. Especializado en la optimización de procesos mediante herramientas digitales y la resolución creativa de problemas en entornos dinámicos.</p>
         </div>
 
         <div class="section">
-            <div class="section-header">Experiencia Laboral</div>
+            <div class="section-header" data-translate="exp_header">Experiencia Laboral</div>
             
             <div class="item">
                 <div class="item-line"></div><div class="item-dot"></div>
                 <div class="item-header">
-                    <div class="item-title">Maestro de Informática y Robótica</div>
+                    <div class="item-title" data-translate="exp1_title">Maestro de Informática y Robótica</div>
                     <div class="item-date">Abr 2024 - Oct 2024</div>
                 </div>
                 <div class="item-sub">Liceo Cardenal Oscar Andrés Rodríguez</div>
-                <p class="item-desc">Mantenimiento, Diseño Web, Robótica. Planificación y ejecución de proyectos de innovación, implementación de gadgets de desarrollo y diseño de entornos web.</p>
+                <p class="item-desc" data-translate="exp1_desc">Mantenimiento, Diseño Web, Robótica. Planificación y ejecución de proyectos de innovación, implementación de gadgets de desarrollo y diseño de entornos web.</p>
             </div>
 
             <div class="item">
                 <div class="item-line"></div><div class="item-dot"></div>
                 <div class="item-header">
-                    <div class="item-title">Gerente General</div>
+                    <div class="item-title" data-translate="exp2_title">Gerente General</div>
                     <div class="item-date">Feb 2023 - Ago 2023</div>
                 </div>
                 <div class="item-sub">Misi y Mas</div>
-                <p class="item-desc">Toma de decisiones, control de inversiones, contabilidad, gestión social y creación de sistemas operativos para digitalización.</p>
+                <p class="item-desc" data-translate="exp2_desc">Toma de decisiones, control de inversiones, contabilidad, gestión social y creación de sistemas operativos para digitalización.</p>
             </div>
 
             <div class="item">
                 <div class="item-line"></div><div class="item-dot"></div>
                 <div class="item-header">
-                    <div class="item-title">Auxiliar Administrativo</div>
+                    <div class="item-title" data-translate="exp3_title">Auxiliar Administrativo</div>
                     <div class="item-date">Jun 2022 - Jul 2022</div>
                 </div>
                 <div class="item-sub">PIA Servicios Aeroportuarios</div>
-                <p class="item-desc">Control de documentación, gestión de entradas/salidas y administración de envíos aduaneros.</p>
+                <p class="item-desc" data-translate="exp3_desc">Control de documentación, gestión de entradas/salidas y administración de envíos aduaneros.</p>
             </div>
         </div>
 
         <div class="section">
-            <div class="section-header">Formación Académica</div>
+            <div class="section-header" data-translate="edu_header">Formación Académica</div>
             
             <div class="item">
                 <div class="item-line"></div><div class="item-dot"></div>
                 <div class="item-header">
-                    <div class="item-title">Ingeniero en Infotecnología</div>
+                    <div class="item-title" data-translate="edu1_title">Ingeniero en Infotecnología</div>
                     <div class="item-date">2017 - 2021</div>
                 </div>
                 <div class="item-sub">Universidad José Cecilio del Valle</div>
@@ -299,25 +347,131 @@
             <div class="item">
                 <div class="item-line" style="height:0;"></div><div class="item-dot"></div>
                 <div class="item-header">
-                    <div class="item-title">Bachillerato Técnico en Informática</div>
+                    <div class="item-title" data-translate="edu3_title">Bachillerato Técnico en Informática</div>
                     <div class="item-date">2013 - 2015</div>
                 </div>
                 <div class="item-sub">Instituto Eben-Ezer</div>
             </div>
         </div>
         <div class="section" style="margin-bottom: 0;">
-            <div class="section-header">Stack Tecnológico</div>
+            <div class="section-header" data-translate="tech_header">Stack Tecnológico</div>
             <div class="skills-grid">
-                <div class="skill-tag">Python / Java <span class="level">Expert</span></div>
-                <div class="skill-tag">Excel / Office <span class="level">Expert</span></div>
-                <div class="skill-tag">SQL / Php <span class="level">Expert</span></div>
-                <div class="skill-tag">Visual Basic <span class="level">Expert</span></div>
-                <div class="skill-tag">Photoshop <span class="level">Advanced</span></div>
-                <div class="skill-tag">Arduino <span class="level">Advanced</span></div>
+                <div class="skill-tag">Python / Java <span class="level" data-translate="lvl_expert">Expert</span></div>
+                <div class="skill-tag">Excel / Office <span class="level" data-translate="lvl_expert">Expert</span></div>
+                <div class="skill-tag">SQL / Php <span class="level" data-translate="lvl_expert">Expert</span></div>
+                <div class="skill-tag">Visual Basic <span class="level" data-translate="lvl_expert">Expert</span></div>
+                <div class="skill-tag">Photoshop <span class="level" data-translate="lvl_advanced">Advanced</span></div>
+                <div class="skill-tag">Arduino <span class="level" data-translate="lvl_advanced">Advanced</span></div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    const translations = {
+        es: {
+            title: "Ingeniero en Infotecnología",
+            languages: "Idiomas",
+            lang_es: "Español",
+            lang_en: "Inglés",
+            lang_pt: "Portugués",
+            native: "Nativo",
+            fluent: "Fluido",
+            soft_skills: "Soft Skills",
+            ss_team: "Trabajo en Equipo",
+            ss_comm: "Comunicación Efectiva",
+            ss_adapt: "Adaptabilidad Técnica",
+            ss_method: "Enfoque Metódico",
+            summary_header: "Resumen Profesional",
+            summary_text: "Ingeniero en Infotecnología con perfil integral que combina el desarrollo técnico, la gestión administrativa y la experiencia docente. Especializado en la optimización de procesos mediante herramientas digitales y la resolución creativa de problemas en entornos dinámicos.",
+            exp_header: "Experiencia Laboral",
+            exp1_title: "Maestro de Informática y Robótica",
+            exp1_desc: "Mantenimiento, Diseño Web, Robótica. Planificación y ejecución de proyectos de innovación, implementación de gadgets de desarrollo y diseño de entornos web.",
+            exp2_title: "Gerente General",
+            exp2_desc: "Toma de decisiones, control de inversiones, contabilidad, gestión social y creación de sistemas operativos para digitalización.",
+            exp3_title: "Auxiliar Administrativo",
+            exp3_desc: "Control de documentación, gestión de entradas/salidas y administración de envíos aduaneros.",
+            edu_header: "Formación Académica",
+            edu1_title: "Ingeniero en Infotecnología",
+            edu3_title: "Bachillerato Técnico en Informática",
+            tech_header: "Stack Tecnológico",
+            lvl_expert: "Expert",
+            lvl_advanced: "Advanced"
+        },
+        en: {
+            title: "Infotechnology Engineer",
+            languages: "Languages",
+            lang_es: "Spanish",
+            lang_en: "English",
+            lang_pt: "Portuguese",
+            native: "Native",
+            fluent: "Fluent",
+            soft_skills: "Soft Skills",
+            ss_team: "Teamwork",
+            ss_comm: "Effective Communication",
+            ss_adapt: "Technical Adaptability",
+            ss_method: "Methodical Approach",
+            summary_header: "Professional Summary",
+            summary_text: "Infotechnology Engineer with a comprehensive profile combining technical development, administrative management, and teaching experience. Specialized in process optimization through digital tools and creative problem-solving in dynamic environments.",
+            exp_header: "Work Experience",
+            exp1_title: "Computer Science and Robotics Teacher",
+            exp1_desc: "Maintenance, Web Design, Robotics. Planning and execution of innovation projects, implementation of development gadgets, and web environment design.",
+            exp2_title: "General Manager",
+            exp2_desc: "Decision making, investment control, accounting, social management, and creation of operating systems for digitization.",
+            exp3_title: "Administrative Assistant",
+            exp3_desc: "Documentation control, entry/exit management, and customs shipping administration.",
+            edu_header: "Education",
+            edu1_title: "Infotechnology Engineer",
+            edu3_title: "Technical High School Degree in Computer Science",
+            tech_header: "Tech Stack",
+            lvl_expert: "Expert",
+            lvl_advanced: "Advanced"
+        },
+        pt: {
+            title: "Engenheiro de Infotecnologia",
+            languages: "Idiomas",
+            lang_es: "Espanhol",
+            lang_en: "Inglês",
+            lang_pt: "Português",
+            native: "Nativo",
+            fluent: "Fluente",
+            soft_skills: "Competências Comportamentais",
+            ss_team: "Trabalho em Equipe",
+            ss_comm: "Comunicação Eficaz",
+            ss_adapt: "Adaptabilidade Técnica",
+            ss_method: "Abordagem Metódica",
+            summary_header: "Resumo Profissional",
+            summary_text: "Engenheiro de Infotecnologia com perfil integral que combina desenvolvimento técnico, gestão administrativa e experiência docente. Especializado na otimização de processos através de ferramentas digitais e resolução criativa de problemas em ambientes dinâmicos.",
+            exp_header: "Experiência Profissional",
+            exp1_title: "Professor de Informática e Robótica",
+            exp1_desc: "Manutenção, Web Design, Robótica. Planejamento e execução de projetos de inovação, implementação de gadgets de desenvolvimento e design de ambientes web.",
+            exp2_title: "Diretor Geral",
+            exp2_desc: "Tomada de decisões, controle de investimentos, contabilidade, gestão social e criação de sistemas operacionais para digitalização.",
+            exp3_title: "Assistente Administrativo",
+            exp3_desc: "Controle de documentação, gestão de entradas/saídas e administração de envios alfandegários.",
+            edu_header: "Formação Acadêmica",
+            edu1_title: "Engenheiro de Infotecnologia",
+            edu3_title: "Ensino Médio Técnico em Informática",
+            tech_header: "Stack Tecnológico",
+            lvl_expert: "Expert",
+            lvl_advanced: "Advanced"
+        }
+    };
+
+    function setLanguage(lang) {
+        document.querySelectorAll('[data-translate]').forEach(el => {
+            const key = el.getAttribute('data-translate');
+            if (translations[lang] && translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+    }
+</script>
 
 </body>
 </html>
